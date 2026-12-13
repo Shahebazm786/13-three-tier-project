@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cloud Messenger Employee Portal</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="orb orb-one"></div><div class="orb orb-two"></div>
+  <header class="topbar">
+    <div class="brand"><span class="logo">☁️</span><div><strong>Cloud Messenger™</strong><small>Learn • Build • Visualize • Troubleshoot • Grow</small></div></div>
+    <div id="healthBadge" class="badge loading">● Checking health…</div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <p class="eyebrow">REAL-TIME DEVOPS PROJECT</p>
+        <h1>Employee Portal<br /><span>running on AWS.</span></h1>
+        <p class="lead">A production-style 3-tier application deployed with Terraform, Docker, Jenkins, ECR, ECS Fargate and private RDS PostgreSQL.</p>
+        <div class="actions"><a href="#employees" class="button primary">View employees</a><a href="#architecture" class="button ghost">See architecture</a></div>
+      </div>
+      <div class="status-card">
+        <div class="status-head"><span>Live application status</span><button id="refreshBtn" type="button">↻ Refresh</button></div>
+        <div class="metric-grid">
+          <div><small>Application</small><strong id="appStatus">—</strong></div>
+          <div><small>Database</small><strong id="dbStatus">—</strong></div>
+          <div><small>Version</small><strong id="versionStatus">—</strong></div>
+          <div><small>Employees</small><strong id="employeeCount">—</strong></div>
+        </div>
+        <div class="pipeline"><span>GitHub</span><i>→</i><span>Jenkins</span><i>→</i><span>ECR</span><i>→</i><span>ECS</span></div>
+      </div>
+    </section>
+
+    <section id="architecture" class="architecture">
+      <div class="section-title"><p class="eyebrow">ARCHITECTURE</p><h2>Only the load balancer is public.</h2></div>
+      <div class="flow">
+        <article><span>👤</span><h3>User</h3><p>Browser traffic</p></article><b>→</b>
+        <article><span>⚖️</span><h3>ALB</h3><p>Public subnets<br />/health checks</p></article><b>→</b>
+        <article><span>🐳</span><h3>ECS Fargate</h3><p>2 private tasks<br />Node.js :3000</p></article><b>→</b>
+        <article><span>🗄️</span><h3>RDS PostgreSQL</h3><p>Isolated DB subnets<br />Port 5432 only from ECS</p></article>
+      </div>
+    </section>
+
+    <section id="employees" class="workspace">
+      <form id="employeeForm" class="form-card">
+        <p class="eyebrow">TRY THE API</p><h2>Add an employee</h2>
+        <label>Employee name<input id="nameInput" name="name" placeholder="e.g. Ulhas Narwade" required /></label>
+        <label>Department<input id="departmentInput" name="department" placeholder="e.g. DevOps" required /></label>
+        <button class="button primary wide" type="submit">＋ Add employee</button>
+        <p id="formMessage" class="message" role="status"></p>
+      </form>
+      <div class="list-card">
+        <div class="list-head"><div><p class="eyebrow">DATABASE RECORDS</p><h2>Employees</h2></div><span id="listCount" class="count">0 records</span></div>
+        <div id="employeeList" class="employee-list"><p class="empty">Loading employees…</p></div>
+      </div>
+    </section>
+  </main>
+  <footer>Cloud Messenger™ • cloudmessenger.in • #BuildWithCloudMessenger</footer>
+  <script src="/app.js"></script>
+</body>
+</html>
